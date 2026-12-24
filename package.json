@@ -1,0 +1,58 @@
+{
+  "name": "@syzygy-pqc/agent-shield",
+  "version": "1.0.0",
+  "description": "Apache-2.0 Post-Quantum Capability Firewall (syz-cap1 FIPS 204 ML-DSA-87) for AI Agents & MCP Servers defeating OWASP Agentic AI 2026 (ASI01-ASI10) deterministically outside the LLM context window, with HTTP 428 passkey step-up and tamper-evident SHA-512||SHA3-512 + ML-DSA-87 audit chains.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Syzygy Holdings B.V. (Standalone EU Entity) & Syzygy Defense, Inc. (Standalone US Entity)",
+  "homepage": "https://github.com/arrowv14342492abdoul-ship-it/syzygy-agent-shield#readme",
+  "bugs": {
+    "url": "https://github.com/arrowv14342492abdoul-ship-it/syzygy-agent-shield/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arrowv14342492abdoul-ship-it/syzygy-agent-shield.git"
+  },
+  "bin": {
+    "agent-shield": "bin/agent-shield.mjs",
+    "syzygy-agent-shield": "bin/agent-shield.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai-security",
+    "agentic-ai",
+    "mcp",
+    "model-context-protocol",
+    "owasp-agentic-2026",
+    "prompt-injection",
+    "capability-firewall",
+    "pqc",
+    "post-quantum",
+    "ml-dsa-87",
+    "fips-204",
+    "zero-trust",
+    "express-middleware"
+  ],
+  "scripts": {
+    "test": "node --test test/agentShield.test.mjs",
+    "selftest": "node bin/agent-shield.mjs selftest"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
