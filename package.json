@@ -1,7 +1,7 @@
 {
   "name": "@syzygy-pqc/agent-shield",
-  "version": "1.0.0",
-  "description": "Apache-2.0 Post-Quantum Capability Firewall (syz-cap1 FIPS 204 ML-DSA-87) for AI Agents & MCP Servers defeating OWASP Agentic AI 2026 (ASI01-ASI10) deterministically outside the LLM context window, with HTTP 428 passkey step-up and tamper-evident SHA-512||SHA3-512 + ML-DSA-87 audit chains.",
+  "version": "1.1.0",
+  "description": "Apache-2.0 Post-Quantum Capability Firewall (syz-cap1 FIPS 204 ML-DSA-87) & Live MCP Stdio/HTTP Proxy for AI Agents & MCP Servers covering OWASP Top 10 for Agentic Applications 2026 (ASI01-ASI10) outside the LLM context window, with cryptographic ML-DSA-87 HTTP 428 step-up proofs, 64KB payload cap, SARIF 2.1.0 & CycloneDX 1.6 CBOM.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Syzygy Holdings B.V. (Standalone EU Entity) & Syzygy Defense, Inc. (Standalone US Entity)",
@@ -22,6 +22,7 @@
   },
   "files": [
     "bin/",
+    "dist/",
     "src/",
     "LICENSE",
     "README.md",
@@ -36,6 +37,7 @@
     "ai-security",
     "agentic-ai",
     "mcp",
+    "mcp-proxy",
     "model-context-protocol",
     "owasp-agentic-2026",
     "prompt-injection",
@@ -45,7 +47,9 @@
     "ml-dsa-87",
     "fips-204",
     "zero-trust",
-    "express-middleware"
+    "express-middleware",
+    "sarif",
+    "cyclonedx"
   ],
   "scripts": {
     "test": "node --test test/agentShield.test.mjs",
@@ -55,6 +59,7 @@
     "@noble/post-quantum": "^0.8.0"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }

@@ -1,11 +1,19 @@
-name: 'SYZYGY Agent Shield (OWASP ASI01-ASI10 Firewall)'
-description: 'Zero-dependency OWASP Agentic AI 2026 & MCP capability firewall with ML-DSA-87 audit receipts.'
+name: 'SYZYGY Agent Shield (OWASP ASI01-ASI10 & MCP Firewall)'
+description: 'Apache-2.0 OWASP Agentic AI 2026 (ASI01-ASI10) & MCP capability firewall with FIPS 204 ML-DSA-87 receipts, SARIF 2.1.0 & CycloneDX 1.6 CBOM.'
 author: 'Syzygy Holdings B.V.'
 branding:
   icon: 'shield'
   color: 'purple'
 
 inputs:
+  sarif-output:
+    description: 'Output path for OASIS SARIF 2.1.0 report'
+    required: false
+    default: 'agent-shield.sarif'
+  cbom-output:
+    description: 'Output path for OWASP CycloneDX 1.6 CBOM report'
+    required: false
+    default: 'agent-shield.cdx.json'
   license:
     description: 'Optional base64 or path to offline ML-DSA-87 .syzygy-lic.json Pro/Trial license'
     required: false
@@ -18,23 +26,25 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Run @syzygy-pqc/agent-shield Verification
+    - name: Run pre-bundled @syzygy-pqc/agent-shield v1.1.0 Verification
       shell: bash
       env:
         SYZYGY_LICENSE: ${{ inputs.license }}
         SYZYGY_QUIET: ${{ inputs.quiet == 'true' && '1' || '0' }}
+        INPUT_SARIF: ${{ inputs.sarif-output }}
+        INPUT_CBOM: ${{ inputs.cbom-output }}
       run: |
         set -euo pipefail
-        node "${{ github.action_path }}/bin/agent-shield.mjs" selftest
+        node "${{ github.action_path }}/dist/action.mjs" selftest --sarif "$INPUT_SARIF" --cbom "$INPUT_CBOM"
         # SYZYGY_W87_STEP_SUMMARY
         if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
           {
-            echo "### SYZYGY Compliance Check — `@syzygy-pqc/agent-shield@1.0.0`"
+            echo "### SYZYGY Compliance Check — \`@syzygy-pqc/agent-shield@1.1.0\`"
             echo ""
             echo "| Package | License | Runtime Deps | Status |"
             echo "| :--- | :---: | :---: | :---: |"
-            echo "| `@syzygy-pqc/agent-shield` | Apache-2.0 | 0 | PASS |"
+            echo "| \`@syzygy-pqc/agent-shield\` | Apache-2.0 | 1 (\`@noble/post-quantum\`) | PASS |"
             echo ""
-            echo "> Continuous fleet SLAs, 14-day ML-DSA-87 Pro trials & `x402` APIs: https://syzygy-pqc.eu/?dealroom=commercial&pkg=agent-shield&cliff=cnsa2-cra-nis2-jan1&sku=syz-airs-mcp-starter-mo"
+            echo "> Continuous fleet SLAs, 14-day ML-DSA-87 Pro trials & \`x402\` APIs: https://syzygy-pqc.eu/?dealroom=commercial&pkg=agent-shield&cliff=cnsa2-cra-nis2-jan1&sku=syz-airs-mcp-starter-mo"
           } >> "$GITHUB_STEP_SUMMARY"
         fi

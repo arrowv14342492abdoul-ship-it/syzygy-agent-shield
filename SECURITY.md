@@ -1,31 +1,26 @@
-# Security Policy
+# Security Policy — `@syzygy-pqc/agent-shield`
 
 ## Supported Versions
 
-`@syzygy-pqc/case-verify` is maintained under the Apache-2.0 open-source license by **Syzygy Holdings B.V. (Standalone EU Entity)** and **Syzygy Defense, Inc. (Standalone US Entity)**.
+`@syzygy-pqc/agent-shield` is maintained under the Apache-2.0 open-source license by **Syzygy Holdings B.V. (Standalone EU Entity · Netherlands)** and **Syzygy Defense, Inc. (Independent Standalone US Entity)**.
 
 | Version | Supported | Notes |
 | :--- | :--- | :--- |
-| `1.0.x` | Yes | Current production release (36 statutory courtroom verification rules `CV-001`..`CV-036`, Dual-PQC digest & Merkle proof verification, OASIS SARIF 2.1.0) |
-| `< 1.0` | No | Upgrade to `1.0.0` or later |
+| `1.1.x` | Yes | Hardened release: cryptographic `syz-stepup1.*` ML-DSA-87 step-up proofs (removes spoofable boolean header), fail-closed `allowedTools`, real MCP JSON-RPC `tools/call` parsing, 64 KB cap, bounded LRU maps, hardened linear-time scanners, official OWASP Agentic 2026 `ASI01–ASI10` mapping, live MCP stdio proxy, SARIF 2.1.0 & CycloneDX 1.6 CBOM |
+| `< 1.1.0` | No | Upgrade to `1.1.0` or later (fixes step-up header spoof, empty `allowedTools` wildcard, `NaN` spend bypass, and multiline/encoding scanner bypasses) |
 
-## Supply-Chain, Cleanroom & Lawful Verification Guarantees
+## Cryptographic & Supply-Chain Transparency
 
-1. **Zero Runtime Dependencies (`"dependencies": {}`)**: Uses strictly Node.js (>= 18) standard library built-ins (`node:crypto`, `node:fs`, `node:path`). There is zero third-party npm transitive dependency attack surface.
-2. **100% Offline & Zero Telemetry**: All cryptographic digest recomputation (`SHA-512`, `SHA3-512`, dual-hash combiner, `SHA3-512` Merkle root) and statutory checks run locally and offline with zero outbound network calls, zero telemetry, and zero evidence exfiltration.
-3. **Strict Lawful, Zero-Exploit Boundary**: `@syzygy-pqc/case-verify` performs **read-only, court-admissible verification** of warrant-authorized or consent-authorized UCO/CASE 1.3+ forensic evidence bundles. It contains zero device-access exploits, zero unauthorized access capabilities, and zero covert surveillance logic.
-4. **Timing-Safe Cryptographic Comparisons**: All 512-bit digest comparisons (`SHA-512`, `SHA3-512`, dual-combiner, public-key/signature fingerprints, Merkle roots) use `crypto.timingSafeEqual`.
-5. **Independent Defense & Judicial Auditability**: Because the verifier is free, open-core Apache-2.0 with zero dependencies, prosecutors, defense counsel, magistrates, and appellate courts can independently inspect and execute identical verification logic on air-gapped workstations.
+1. **Single Audited PQC Dependency (`deps=1`)**: Depends strictly on `@noble/post-quantum` (`^0.8.0`) plus Node.js built-ins (`node:crypto`, `node:child_process`, `node:readline`, `node:fs`, `node:path`) for portable NIST FIPS 204 `ML-DSA-87` (`pk=2,592 B`, `sk=4,896 B`, `sig=4,627 B`) capability tokens, step-up proofs, inter-agent envelopes, and tamper-evident `SHA-512 || SHA3-512 + ML-DSA-87` audit chains.
+2. **Pre-Bundled GitHub Action (`dist/action.mjs`)**: Bundles `@noble/post-quantum` directly into `dist/action.mjs` so external GitHub Actions runners execute offline without `npm install` or `ERR_MODULE_NOT_FOUND`.
+3. **Fail-Closed Design**: Enforces 64 KB payload cap (`HTTP 413`), rejects empty `allowedTools` unless explicitly opted in (`allowAllTools: true`), enforces finite non-negative spend values and numeric expiry timestamps, and uses `crypto.timingSafeEqual` during audit-chain verification.
+4. **Offline Operation**: Zero outbound telemetry or network calls during capability/firewall evaluation.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, cryptographic verification bypass, false positive/false negative on any of the 36 statutory rules (`CV-001`..`CV-036`), or canonicalization bug:
-
-1. **Do NOT open a public GitHub issue** for unpatched security vulnerabilities.
+1. **Do NOT open a public GitHub issue** for unpatched security vulnerabilities or scanner bypasses.
 2. Submit a private report via **GitHub Security Advisories** at:
-   `https://github.com/arrowv14342492abdoul-ship-it/syzygy-case-verify/security/advisories/new`
-3. Include:
-   - Affected `@syzygy-pqc/case-verify` version and Node.js version
-   - Affected rule ID(s) (`CV-001`..`CV-036`)
-   - Minimal sanitized JSON reproduction bundle (never include real case evidence, PII, or privileged communications)
-4. We aim to acknowledge reports within **48 hours** and release a verified patch with regression tests within **7 days** for critical findings.
+   `https://github.com/arrowv14342492abdoul-ship-it/syzygy-agent-shield/security/advisories/new`
+   or email `security@syzygy-pqc.eu`.
+3. Include affected `@syzygy-pqc/agent-shield` version, Node.js version, and a minimal sanitized reproduction payload.
+4. Target SLA: acknowledgment within **48 hours**; verified patch + regression tests within **7 days** for critical findings.
